@@ -1,7 +1,4 @@
 
-let humanScore = 0;
-let computerScore = 0;
-
 function getComputerChoice() {
     const randomNumber = Math.floor(Math.random() * 3);
     if (randomNumber === 0) {
@@ -22,25 +19,43 @@ function getHumanChoice() {
     return input;
 }
 
-function playRound(humanChoice, computerChoice) {
-    const winOrder = ["scissors", "paper", "rock", "scissors"];
-    const humanOrder = winOrder.indexOf(humanChoice);
-    const computerOrder = winOrder.lastIndexOf(computerChoice);
-    if (humanChoice === computerChoice) {
-        console.log("It's a draw!");
-    } else if (humanOrder + 1 === computerOrder) {
-        console.log(makeWinnerString('Human', humanChoice, computerChoice));
-    } else {
-        console.log(makeWinnerString("Computer", computerChoice, humanChoice));
-    }
-    console.log(humanOrder, computerOrder);
-}
+
 
 function makeWinnerString(winner, winnerChoice, loserChoice) {
     return `${winner} wins! ${winnerChoice} defeats ${loserChoice}`
 }
 
-playRound('rock', 'paper');
-playRound('scissors', 'scissors');
-playRound('scissors', 'rock');
-playRound('rock', 'scissors');
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
+    function playRound(humanChoice, computerChoice) {
+        const winOrder = ["scissors", "paper", "rock", "scissors"];
+        const humanOrder = winOrder.indexOf(humanChoice);
+        const computerOrder = winOrder.lastIndexOf(computerChoice);
+        if (humanChoice === computerChoice) {
+            return "It's a draw!";
+        } else if (humanOrder + 1 === computerOrder) {
+            return makeWinnerString('Human', humanChoice, computerChoice);
+        } else {
+            return makeWinnerString("Computer", computerChoice, humanChoice);
+        }
+    }
+    while (humanScore < 5 && computerScore < 5) {
+        const result = playRound(getHumanChoice(), getComputerChoice());
+        console.log(result);
+        if (result.includes("draw")) {
+            continue;
+        } else if (result.includes("Human")) {
+            humanScore++;
+        } else {
+            computerScore++;
+        }
+    }
+    if (humanScore === 5) {
+        console.log("Human wins the match!");
+    } else {
+        console.log("Computer wins the match!");
+    }
+}
+
+playGame();
